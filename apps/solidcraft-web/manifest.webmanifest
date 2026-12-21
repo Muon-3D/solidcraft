@@ -1,6 +1,6 @@
 {
-  "name": "SolidCraft",
-  "short_name": "SolidCraft",
+  "name": "Muon CAD",
+  "short_name": "Muon CAD",
   "description": "Open-source parametric CAD built in Rust.",
   "start_url": "./",
   "scope": "./",

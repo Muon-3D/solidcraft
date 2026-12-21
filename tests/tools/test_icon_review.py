@@ -169,8 +169,9 @@ class IconReviewTest(unittest.TestCase):
                     if id(node) in mask_nodes and stroke == 'black': continue
                     self.assertTrue(any(role in stroke for role in ('roles-guide-', 'active-3-')), stroke)
                 self.assertNotIn('var(--icon-palette-roles-gap-', svg)
-            self.assertIn('review-environment_map-off-dark-full-disc-env', page)
+            self.assertIn('review-environment_map-off-dark-full-surface', page)
             def card(icon): return page.split('data-id="' + icon + '"', 1)[1].split('<div class="meta">', 1)[0]
+            self.assertIn('review-new-off-dark-full-plus-cutout', card('new'))
             self.assertIn('stroke="var(--icon-palette-roles-active-3-', card('bounding_solid'))
             self.assertIn('stroke="var(--icon-palette-accents-sketch-active-3-', card('extend'))
             self.assertIn('stroke="var(--icon-palette-roles-guide-', card('draft'))

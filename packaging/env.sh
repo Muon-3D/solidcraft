@@ -50,7 +50,7 @@ warn() {
 # them (Help > About > Licences, `solidcraft-cli licences`).
 copy_docs() {
   local dest="$1" f
-  for f in README.md LICENSE-MIT LICENSE-APACHE NOTICE THIRD-PARTY-LICENSES.txt; do
+  for f in README.md LICENSE-MIT LICENSE-APACHE LICENSE-BRAND NOTICE THIRD-PARTY-LICENSES.txt; do
     if [ -f "$ROOT/$f" ]; then cp "$ROOT/$f" "$dest/"; fi
   done
 }

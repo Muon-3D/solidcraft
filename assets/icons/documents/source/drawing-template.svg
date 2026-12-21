@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>SolidCraft Drawing Template</title>
-  <path d="M17 4L40 4L52 16L52 55.5Q52 60 47.5 60L16.5 60Q12 60 12 55.5L12 8.5Q12 4 16.5 4Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M40 4L40 13Q40 16 43 16L52 16Z" fill="#9567e2" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M17.5 20.5L46.5 20.5L46.5 54L17.5 54Z" fill="none" stroke="#7349cd" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M29 44L46.5 44L46.5 54L29 54Z" fill="#decff8" stroke="#7349cd" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M29 49L46.5 49" fill="none" stroke="#7349cd" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <title>Muon CAD Drawing template</title>
+  <path d="M9 5 H39 L54 20 V59 H9 Z" fill="#101719" stroke="#80d6d1" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M39 5 V20 H54" fill="none" stroke="#80d6d1" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="none" stroke="#80d6d1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 27 L47 27 L47 51 L15 51 Z M15 37 L47 37 M35 37 L35 51"/>
+  </g>
 </svg>

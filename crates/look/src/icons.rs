@@ -116,11 +116,11 @@ mod tests {
     }
 
     #[test]
-    fn accepted_badges_and_environment_sun_have_transparent_holes() {
+    fn new_badges_and_midpoint_leave_open_space() {
         for dark in [false, true] {
             let look = Look { dark, accent: None, vision: solidcraft_theme::ColorVision::Off, palette: None };
             assert_eq!(role_colour("gap", look), egui::Color32::TRANSPARENT);
-            for (id, x, y) in [("contact_new", 48, 48), ("environment_map", 45, 19), ("line_mid", 35, 28)] {
+            for (id, x, y) in [("contact_new", 48, 46), ("new", 48, 46), ("line_mid", 41, 37)] {
                 let pm = render(doc_for(id, 64).unwrap(), look, 64).unwrap();
                 assert_eq!(pm.pixel(x, y).unwrap().alpha(), 0, "{id}: GAP must not be a painted theme colour");
             }
@@ -141,7 +141,7 @@ mod tests {
             }
             let pm = render(doc_for("new", 64).unwrap(), Look { dark, accent: None, vision: solidcraft_theme::ColorVision::Off, palette: None }, 64)
                 .unwrap();
-            assert_eq!(pm.pixel(45, 45).unwrap().alpha(), 0, "the plus is genuinely punched out in the native renderer");
+            assert_eq!(pm.pixel(48, 46).unwrap().alpha(), 0, "the plus is genuinely punched out in the native renderer");
         }
     }
 

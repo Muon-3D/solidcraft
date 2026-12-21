@@ -1,4 +1,4 @@
-//! SolidCraft in the browser.
+//! Muon CAD in the browser.
 //!
 //! Runs the same [`solidcraft_ui_egui::SolveApp`] as the desktop app through eframe's web runner
 //! (wgpu: WebGPU where available, WebGL2 otherwise). Build with `trunk build --release` from this
@@ -1738,7 +1738,7 @@ mod web {
         let drawn = app.set_wgpu_split(rs, DEPTH_BITS, 0, requested);
         // The scene's counts (with its depth buffer), less those WebGL would draw at 1x.
         app.msaa_supported = solidcraft_ui_egui::gpu::scene_sample_choices(backend, supported);
-        log::info!("SolidCraft graphics: {backend:?}, MSAA {drawn}x (saved {}x)", app.preferences.msaa);
+        log::info!("Muon CAD graphics: {backend:?}, MSAA {drawn}x (saved {}x)", app.preferences.msaa);
     }
 
     /// Fetch font bytes asynchronously through the browser.
@@ -1928,7 +1928,7 @@ mod web {
                         let pointer_stream = crate::pointer_stream::install(&window, &mouse_canvas, &cc.egui_ctx);
                         crate::pen_detection::install(&mut app, &window, &cc.egui_ctx);
                         let wheel_samples = crate::wheel_samples::install(&window);
-                        let api = Api::install(sender, cc.egui_ctx.clone()).map_err(|e| format!("SolidCraft browser API: {e:?}"))?;
+                        let api = Api::install(sender, cc.egui_ctx.clone()).map_err(|e| format!("Muon CAD browser API: {e:?}"))?;
                         let font_language = app.preferences.language.clone();
                         let linked = crate::linked::Download::start(launch.open.as_deref(), &cc.egui_ctx);
                         let full_url = window.location().href().ok().and_then(|value| url::Url::parse(&value).ok()).map(|url| launch.full_app_url(url));
@@ -1989,7 +1989,7 @@ mod web {
                 match result {
                     Ok(()) => dismiss_loading(el),
                     Err(e) => {
-                        el.set_inner_html(&format!("<p>SolidCraft failed to start: {e:?}</p><p>A browser with WebGPU or WebGL2 is required.</p>"))
+                        el.set_inner_html(&format!("<p>Muon CAD failed to start: {e:?}</p><p>A browser with WebGPU or WebGL2 is required.</p>"))
                     }
                 }
             }
@@ -2316,6 +2316,29 @@ mod tests {
         assert_eq!(settings_written(key, Some(key), None), None, "removed settings leave this tab's");
         assert_eq!(settings_written(key, None, None), None, "clearing all storage leaves this tab's settings");
         assert_eq!(settings_written(key, Some("rc:solidcraft.prefs"), Some("{}".into())), None, "another channel's settings are not loaded");
+    }
+
+    #[test]
+    fn web_app_uses_muon_cad_identity() {
+        let page = include_str!("../index.html");
+        let manifest: serde_json::Value = serde_json::from_str(include_str!("../manifest.webmanifest")).expect("web manifest");
+        assert!(page.contains("<title>Muon CAD</title>"));
+        assert!(page.contains("alt=\"Muon CAD\""));
+        assert!(page.contains("assets/branding/logo/muon-cad-mark.svg"));
+        assert!(!page.contains("solidcraft-mark.svg"));
+        assert_eq!(manifest["name"], "Muon CAD");
+        assert_eq!(manifest["short_name"], "Muon CAD");
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+        for icon in manifest["icons"].as_array().expect("manifest icons") {
+            let file = icon["src"].as_str().expect("icon source");
+            let (folder, basename) = file.rsplit_once('/').expect("icon directory");
+            let copy = page
+                .lines()
+                .find(|line| line.contains("rel=\"copy-file\"") && line.contains(&format!("data-target-path=\"{folder}\"")))
+                .expect("icon copy directive");
+            let source = copy.split("href=\"").nth(1).and_then(|value| value.split('"').next()).expect("icon source path");
+            assert!(source.ends_with(basename) && root.join(source).is_file(), "{file}");
+        }
     }
 
     /// Each font a drawing's text can ask for on the web is one index.html copies, from an asset
