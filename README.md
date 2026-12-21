@@ -1,38 +1,16 @@
-<p align="center">
-  <img src="assets/icons/app/linux/exports/hicolor/256x256/apps/io.tangencylabs.solidcraft.png" width="96" height="96" alt="SolidCraft" />
-</p>
+# Muon CAD
 
-<h1 align="center">SolidCraft</h1>
+Muon CAD is a browser-based parametric CAD application built on SolidCraft.
 
-<p align="center">
-  <strong>Open-source parametric 3D CAD for Windows, macOS, Linux and the web.</strong>
-</p>
+Build the web app with Rust and Trunk:
 
-<p align="center">
-  <a href="https://solidcraft.io">Website</a> ·
-  <a href="https://solidcraft.io/download">Download</a> ·
-  <a href="https://solidcraft.io/app">Try it in the browser</a> ·
-  <a href="https://docs.solidcraft.io/">Documentation</a> ·
-  <a href="https://discord.gg/FtU4NQNVDH">Discord</a>
-</p>
+```sh
+cd apps/solidcraft-web
+trunk build --release --public-url ./
+```
 
-<p align="center">
-  <a href="https://github.com/tangency-labs/solidcraft/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/tangency-labs/solidcraft/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
-  <a href="https://solidcraft.io/download"><img src="https://img.shields.io/endpoint?url=https://solidcraft.io/badges/downloads.json" alt="Downloads" /></a>
-  <a href="#licence"><img src="https://img.shields.io/badge/licence-MIT%20OR%20Apache--2.0-67ac09" alt="Licence: MIT OR Apache-2.0" /></a>
-  <a href="https://discord.gg/FtU4NQNVDH"><img src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white" alt="Discord" /></a>
-</p>
-
-![SolidCraft modelling a Raspberry Pi 4 case from an empty design, then one height change in Parameters that rebuilds everything](docs/screenshots/demo.gif)
-
-## Download
-
-- **Windows:** the [installer](https://github.com/tangency-labs/solidcraft/releases/latest/download/solidcraft-windows-x64.msi).
-- **macOS:** [Apple silicon](https://github.com/tangency-labs/solidcraft/releases/latest/download/solidcraft-macos-aarch64.dmg) or [Intel](https://github.com/tangency-labs/solidcraft/releases/latest/download/solidcraft-macos-x86_64.dmg).
-- **Linux:** the [AppImage](https://github.com/tangency-labs/solidcraft/releases/latest/download/solidcraft-linux-x86_64.AppImage), or the [apt repository](https://docs.solidcraft.io/guide/getting-started.html#linux-apt-repository) on Debian and Ubuntu.
-- **Web:** [try it in your browser](https://solidcraft.io/app), no install.
-
-Every other package (ARM64, Snap, Flatpak, .deb, .rpm, portable) is on the [downloads page](docs/downloads.md).
+Serve `dist/web` from the repository root over localhost. Append `?sample` to
+open an example part, or use `?webgl` to select WebGL2.
 
 ## Features
 
@@ -57,12 +35,6 @@ Every other package (ARM64, Snap, Flatpak, .deb, .rpm, portable) is on the [down
 - **Agents and MCP:** [docs/mcp.md](docs/mcp.md). Plugins: [docs/plugin-runtime.md](docs/plugin-runtime.md).
 - **Contributing:** see [CONTRIBUTING.md](CONTRIBUTING.md); open work is in [GitHub issues](https://github.com/tangency-labs/solidcraft/issues).
 
-## Sponsors
-
-[![CI powered by Blacksmith](docs/sponsors/blacksmith-ci-powered.png)](https://www.blacksmith.sh)
-
-SolidCraft's CI runs on [Blacksmith](https://www.blacksmith.sh), which sponsors its CI minutes.
-
 ## Disclaimer
 
 Provided as is, without warranty, liability or indemnity: read [DISCLAIMER.md](DISCLAIMER.md).
@@ -70,9 +42,9 @@ Provided as is, without warranty, liability or indemnity: read [DISCLAIMER.md](D
 ## Licence
 
 MIT OR Apache-2.0, at your option ([LICENSE-MIT](LICENSE-MIT), [LICENSE-APACHE](LICENSE-APACHE)).
-The SolidCraft name, logo and icon artwork are licensed separately under [LICENSE-BRAND](LICENSE-BRAND);
-[ATTRIBUTION.md](ATTRIBUTION.md) lists the licence of every asset file.
+The [licence audit](docs/LICENSE-AUDIT.md) lists the artwork replaced for Muon CAD.
+[ATTRIBUTION.md](ATTRIBUTION.md) records the licence for each asset file.
 
-SolidCraft is independent and not affiliated with, sponsored by or endorsed by any other CAD vendor.
+The upstream SolidCraft project is independent and not affiliated with, sponsored by or endorsed by any other CAD vendor.
 Other product names are trademarks of their respective owners, named only to describe compatibility
 (see [NOTICE](NOTICE)).

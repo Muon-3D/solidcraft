@@ -3,7 +3,7 @@ use std::path::Path;
 
 #[path = "../../crates/viewport/src/app_icon.rs"]
 mod app_icon;
-#[path = "../../assets/icons/app/shared/source/windows_ico.rs"]
+#[path = "windows_ico.rs"]
 mod windows_ico;
 
 pub fn run(root: &Path) -> Result<(), String> {
