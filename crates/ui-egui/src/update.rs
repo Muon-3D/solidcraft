@@ -31,7 +31,8 @@ use solidcraft_theme::Tokens;
 
 /// The Mac App Store build (the `mas` cargo feature, issue #26091): the store updates the app, so
 /// it never checks, offers, downloads or installs an update, and Help and Preferences leave the
-/// update entries out (App Review guideline 2.4.5(vii)). Every other build leaves it false.
+/// update entries out (App Review guideline 2.4.5(vii)). A build without the original project's
+/// services (`upstream`) is the same: there is no release feed to ask.
 pub const STORE_BUILD: bool = cfg!(feature = "mas") || !crate::upstream::SERVICES;
 
 /// The repository releases come from.
