@@ -72,14 +72,10 @@ pub(super) fn show(app: &mut SolveApp, ui: &mut egui::Ui) {
         ui_kit::settings_section(ui, "saving", tr!(app, "prefs.saving"), |ui| {
             let locked = app.policy.locks("reopen_designs");
             let reopen = crate::policy::row(ui, locked, |ui| {
-                ui_kit::checkbox(
-                    ui,
-                    tr!(app, "Reopen the designs that were open when Muon CAD was last closed"),
-                    &mut app.preferences.reopen_designs,
-                )
-                .backing_on_hover_text(tr!(app, "prefs.reopen_designs_tip"))
-                // Locked by a policy the checkbox is disabled: the help shows then too.
-                .backing_on_disabled_hover_text(tr!(app, "prefs.reopen_designs_tip"))
+                ui_kit::checkbox(ui, tr!(app, "Reopen the designs that were open when Muon CAD was last closed"), &mut app.preferences.reopen_designs)
+                    .backing_on_hover_text(tr!(app, "prefs.reopen_designs_tip"))
+                    // Locked by a policy the checkbox is disabled: the help shows then too.
+                    .backing_on_disabled_hover_text(tr!(app, "prefs.reopen_designs_tip"))
             });
             crate::scenario::publish_target("prefs:reopen_designs", reopen.rect);
             // Only the web app keeps designs in the browser (#10220).
@@ -219,16 +215,16 @@ pub(super) fn show(app: &mut SolveApp, ui: &mut egui::Ui) {
             crate::scenario::publish_target("prefs:dialog_first_letter_buttons", first_letter.rect);
         });
         if crate::upstream::SERVICES {
-        ui_kit::settings_section(ui, "community", tr!(app, "prefs.community"), |ui| {
-            let locked = app.policy.locks("show_donate_button");
-            let donate = crate::policy::row(ui, locked, |ui| setting::show_donate_button(app, ui))
-                .backing_on_hover_text(tr!(app, "prefs.show_donate_button_help"));
-            crate::scenario::publish_target("prefs:show_donate_button", donate.rect);
-            let locked = app.policy.locks("show_discord_button");
-            let discord = crate::policy::row(ui, locked, |ui| setting::show_discord_button(app, ui))
-                .backing_on_hover_text(tr!(app, "prefs.show_discord_button_help"));
-            crate::scenario::publish_target("prefs:show_discord_button", discord.rect);
-        });
+            ui_kit::settings_section(ui, "community", tr!(app, "prefs.community"), |ui| {
+                let locked = app.policy.locks("show_donate_button");
+                let donate = crate::policy::row(ui, locked, |ui| setting::show_donate_button(app, ui))
+                    .backing_on_hover_text(tr!(app, "prefs.show_donate_button_help"));
+                crate::scenario::publish_target("prefs:show_donate_button", donate.rect);
+                let locked = app.policy.locks("show_discord_button");
+                let discord = crate::policy::row(ui, locked, |ui| setting::show_discord_button(app, ui))
+                    .backing_on_hover_text(tr!(app, "prefs.show_discord_button_help"));
+                crate::scenario::publish_target("prefs:show_discord_button", discord.rect);
+            });
         }
         // The Mac App Store updates the store build itself: no Updates section there.
         if !crate::update::STORE_BUILD {

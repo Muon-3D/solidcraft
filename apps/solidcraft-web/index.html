@@ -31,7 +31,7 @@
   <link data-trunk rel="copy-file" href="../../assets/fonts/noto-sans-tc/OFL.txt" data-target-path="fonts/noto-sans-tc" />
   <link data-trunk rel="css" href="../../assets/styles/web/loading.css" />
   <link data-trunk rel="copy-file" href="../../assets/branding/logo/muon-cad-mark.svg" />
-  <!-- Installable as an app (manifest.webmanifest); the icons are the Linux exports of the app mark. -->
+  <!-- Installable as an app (manifest.webmanifest); the icons are the web exports of the app mark. -->
   <meta name="theme-color" content="#343840">
   <meta name="color-scheme" content="dark light">
   <script>
@@ -40,13 +40,13 @@
     try { if (localStorage.getItem("solidcraft.loading-tone") === "light") document.documentElement.dataset.tone = "light"; } catch {}
   </script>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" type="image/png" sizes="32x32" href="icons/32x32/io.tangencylabs.solidcraft.png">
-  <link rel="apple-touch-icon" href="icons/256x256/io.tangencylabs.solidcraft.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/muon-cad-32.png">
+  <link rel="apple-touch-icon" href="icons/muon-cad-256.png">
   <link data-trunk rel="copy-file" href="manifest.webmanifest" />
   <link data-trunk rel="copy-file" href="channel-storage.txt" />
-  <link data-trunk rel="copy-file" href="../../assets/icons/app/linux/exports/hicolor/32x32/apps/io.tangencylabs.solidcraft.png" data-target-path="icons/32x32" />
-  <link data-trunk rel="copy-file" href="../../assets/icons/app/linux/exports/hicolor/256x256/apps/io.tangencylabs.solidcraft.png" data-target-path="icons/256x256" />
-  <link data-trunk rel="copy-file" href="../../assets/icons/app/linux/exports/hicolor/512x512/apps/io.tangencylabs.solidcraft.png" data-target-path="icons/512x512" />
+  <link data-trunk rel="copy-file" href="../../assets/icons/app/web/exports/muon-cad-32.png" data-target-path="icons" />
+  <link data-trunk rel="copy-file" href="../../assets/icons/app/web/exports/muon-cad-256.png" data-target-path="icons" />
+  <link data-trunk rel="copy-file" href="../../assets/icons/app/web/exports/muon-cad-512.png" data-target-path="icons" />
 </head>
 <body>
   <canvas id="solidcraft_canvas"></canvas>

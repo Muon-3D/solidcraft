@@ -15,6 +15,10 @@ pub fn run(root: &Path) -> Result<(), String> {
         draw(&png, size)?;
         exports.push((png, format!("linux/exports/hicolor/{size}x{size}/apps/io.tangencylabs.solidcraft.png")));
     }
+    // The browser app's icons (apps/solidcraft-web), served under the product's own name.
+    for size in [32, 256, 512] {
+        exports.push((stage.join(format!("{size}.png")), format!("web/exports/muon-cad-{size}.png")));
+    }
     let installer = stage.join("solidcraft.ico");
     draw(&installer, 256)?;
     exports.push((installer, "windows/exports/solidcraft.ico".into()));
