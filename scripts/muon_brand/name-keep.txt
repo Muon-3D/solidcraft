@@ -1,0 +1,38 @@
+# SolidCraft text that stays in shipped code on purpose.
+# path prefix | substring of the string literal ("=" prefix: the whole literal) | reason
+crates/engine/src/cmd/file.rs|=SolidCraft|machine-read: STEP exporter detection and provenance tool name
+crates/engine/src/cmd/file.rs|Exported by SolidCraft|written into exported files
+crates/engine/src/cmd/component_foreign.rs|=SolidCraft|STEP header organization in saved bodies
+crates/engine/src/cmd/weld.rs|=SolidCraft|STEP header organization in saved bodies
+crates/engine/src/control_auth.rs|=SolidCraft|control discovery folder name (storage)
+crates/engine/src/recovery.rs|SolidCraft|recovery and cache folder names (storage)
+crates/engine/src/plugin/user_storage.rs|SolidCraft|plugin data folder (storage)
+crates/engine/src/crash_symbols.rs|SolidCraft|symbol file names that packaging writes
+crates/engine/src/plugin/github_http.rs|SolidCraft-update-check|HTTP user agent of the plugin fetcher
+crates/io/src/export_stamp.rs|=SolidCraft|metadata key prefix read back from exports
+crates/io/src/kicad_in.rs|=SolidCraft|STEP header organization
+crates/io/src/gerber.rs|SolidCraft |internal parser sentinel, never shown
+crates/io/src/glb.rs|=SolidCraft |generator field written into exported files
+crates/io/src/paper/pdf.rs|=SolidCraft |producer field written into exported files
+crates/io/src/threemf.rs|metadata name|Application field written into exported 3MF
+crates/io/src/mjcf.rs|Exported by SolidCraft|written into exported files
+crates/io/src/sdf.rs|Exported by SolidCraft|written into exported files
+crates/io/src/urdf.rs|Exported by SolidCraft|written into exported files
+crates/io/src/design/text.rs|# SolidCraft container|text form of the container format
+crates/io/src/library.rs|SolidCraft contributors|authorship attribution
+crates/doc/src/appearance_pack.rs|SolidCraft contributors|authorship attribution
+crates/kernel-solidcore/src/iges_in.rs|SolidCraft IGES|written into translated files
+crates/kernel-solidcore/src/iges_out.rs|SolidCraft|written into exported IGES
+crates/kernel-solidcore/src/step_out.rs|SolidCraft|written into exported STEP
+crates/kernel-solidcore/src/step_crossing.rs|=SolidCraft|STEP header system name
+crates/kernel-solidcore/src/backend/occt.rs|=SolidCraft|STEP header system name
+crates/render/src/job/linear_exr.rs|SolidCraft|written into exported EXR
+crates/sketch/src/fonts.rs|SolidCraftDrawingSymbols|font file name
+crates/sketch/src/paper_text.rs|SolidCraft paper text|hash domain separator
+crates/ui-egui/src/policy.rs|Software\Policies|registry key (storage)
+crates/ui-egui/src/update.rs|Software\SolidCraft|registry key (storage)
+crates/ui-egui/src/update.rs|SolidCraft-{}|upstream release asset name, updater is off
+crates/ui-egui/src/update/install.rs|quarantine|macOS updater, updater is off
+crates/ui-egui/src/home.rs|=SolidCraft|test-only temporary folder
+crates/ui-egui/src/stand_up.rs|=SolidCraft|matches the exporter name in STEP files
+solidcore/|SolidCraft|kernel test fixtures, not shipped
