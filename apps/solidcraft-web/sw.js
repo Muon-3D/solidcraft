@@ -1,4 +1,4 @@
-// SolidCraft's service worker: the web app keeps working offline and updates itself.
+// Muon CAD's service worker: the web app keeps working offline and updates itself.
 //
 // `cargo xtask web-offline` (Trunk's post_build hook) writes the build into the line below: the
 // version (workspace version + a hash of every built file) and the files to keep, each with its
@@ -254,6 +254,10 @@ async function asset(event) {
   // A dedicated worker a page starts (the Forms compute worker, which runs the page's own wasm) gets
   // its files from the page's build too.
   if (event.request.destination === "worker" && event.resultingClientId && build) await started(event.resultingClientId, build).catch(() => {});
+  // A controlled page's manifest and favicon requests name no page: this worker's build answers.
+  if (!event.clientId && !event.resultingClientId) {
+    return (await caches.match(event.request, { cacheName: CACHE, ignoreSearch: true })) || fetch(event.request);
+  }
   const options = { cacheName: build, ignoreSearch: true };
   if (build && build !== NETWORK) {
     const kept = await caches.match(event.request, options);
