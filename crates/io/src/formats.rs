@@ -269,7 +269,7 @@ pub static DESIGN_SAVE_OPTIONS: &[OptionSpec] = &[
     OptionSpec {
         param: "format",
         label: "Format",
-        kind: OptionKind::Choice { choices: &[("container", "SolidCraft container"), ("json", "Plain JSON design")], default: 0 },
+        kind: OptionKind::Choice { choices: &[("container", "Muon CAD container"), ("json", "Plain JSON design")], default: 0 },
     },
     OptionSpec {
         param: "compression",
@@ -286,7 +286,7 @@ pub static DESIGN_SAVE_OPTIONS: &[OptionSpec] = &[
 pub static FORMATS: &[FormatSpec] = &[
     FormatSpec {
         id: "design",
-        label: "SolidCraft design",
+        label: "Muon CAD design",
         extensions: &[crate::DESIGN_EXTS[0], crate::DESIGN_EXTS[1], crate::DESIGN_EXTS[2], crate::DESIGN_EXTS[3], "json"],
         role: Role::Design,
         import: Some(ImportSpec { target: ImportTarget::Design, options: &[], native_only: false }),
@@ -294,7 +294,7 @@ pub static FORMATS: &[FormatSpec] = &[
     },
     FormatSpec {
         id: "drawing",
-        label: "SolidCraft drawing",
+        label: "Muon CAD drawing",
         extensions: &[crate::DRAWING_EXT],
         role: Role::Design,
         import: Some(ImportSpec { target: ImportTarget::Drawing, options: &[], native_only: false }),
@@ -593,7 +593,7 @@ pub fn import_filters(native: bool) -> Vec<(&'static str, Vec<&'static str>)> {
     for f in importable(native) {
         let Some(import) = f.import.as_ref() else { continue };
         match import.target {
-            ImportTarget::Design => add("SolidCraft design (container or JSON)", f.extensions),
+            ImportTarget::Design => add("Muon CAD design (container or JSON)", f.extensions),
             ImportTarget::Drawing => add(f.label, f.extensions),
             ImportTarget::Brep if import.native_only => add("FreeCAD and Rhino", f.extensions),
             ImportTarget::Brep => add(f.label, f.extensions),
@@ -619,10 +619,10 @@ pub const DESIGN_SAVE_EXTS: [&str; 4] = [crate::SAVED_DESIGN_EXTS[0], crate::SAV
 pub fn design_type_label(ext: &str) -> &'static str {
     match ext.to_ascii_lowercase().as_str() {
         "json" => "Plain JSON design",
-        e if e == crate::PART_EXT => "SolidCraft Part",
-        e if e == crate::ASSEMBLY_EXT => "SolidCraft Assembly",
-        e if e == crate::DRAWING_EXT => "SolidCraft Drawing",
-        _ => "SolidCraft design",
+        e if e == crate::PART_EXT => "Muon CAD Part",
+        e if e == crate::ASSEMBLY_EXT => "Muon CAD Assembly",
+        e if e == crate::DRAWING_EXT => "Muon CAD Drawing",
+        _ => "Muon CAD design",
     }
 }
 

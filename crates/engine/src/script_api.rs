@@ -265,7 +265,7 @@ struct Node {
 /// and its output schema as the result type. The text depends only on the build.
 pub fn declarations(only: &[&str]) -> String {
     let mut out = format!(
-        "// SolidCraft {} code mode: the globals of a run_script script. Generated from the command registry.\n\n",
+        "// Muon CAD {} code mode: the globals of a run_script script. Generated from the command registry.\n\n",
         env!("CARGO_PKG_VERSION")
     );
     for (_, alias, ty) in ALIASES {

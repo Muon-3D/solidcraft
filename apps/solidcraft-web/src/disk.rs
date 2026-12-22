@@ -236,11 +236,11 @@ pub fn save_type(name: &str) -> (&'static str, &'static str, String) {
     let ext = std::path::Path::new(name).extension().and_then(|e| e.to_str()).map(str::to_ascii_lowercase);
     match ext.as_deref() {
         Some("json") => ("Plain JSON design", "application/json", ".json".into()),
-        Some("scprt") => ("SolidCraft Part", "application/octet-stream", ".scprt".into()),
-        Some("scasm") => ("SolidCraft Assembly", "application/octet-stream", ".scasm".into()),
-        Some("scdwg") => ("SolidCraft Drawing", "application/octet-stream", ".scdwg".into()),
-        Some(e) if solidcraft_engine::io::is_design_ext(e) => ("SolidCraft design", "application/octet-stream", format!(".{e}")),
-        _ => ("SolidCraft design", "application/octet-stream", format!(".{}", solidcraft_engine::io::DESIGN_EXT)),
+        Some("scprt") => ("Muon CAD Part", "application/octet-stream", ".scprt".into()),
+        Some("scasm") => ("Muon CAD Assembly", "application/octet-stream", ".scasm".into()),
+        Some("scdwg") => ("Muon CAD Drawing", "application/octet-stream", ".scdwg".into()),
+        Some(e) if solidcraft_engine::io::is_design_ext(e) => ("Muon CAD design", "application/octet-stream", format!(".{e}")),
+        _ => ("Muon CAD design", "application/octet-stream", format!(".{}", solidcraft_engine::io::DESIGN_EXT)),
     }
 }
 
@@ -260,7 +260,7 @@ pub fn stored_name_refusal(name: &str, reserved: &[&str]) -> Option<String> {
         return Some(format!("`{name}` is not a file name"));
     }
     if reserved.contains(&name) || crate::keep::parse_name(name).is_some() {
-        return Some(format!("`{name}` is a name SolidCraft keeps for its own files"));
+        return Some(format!("`{name}` is a name Muon CAD keeps for its own files"));
     }
     None
 }

@@ -293,7 +293,7 @@ const DESIGN_ALIASES: [Alias; 1] = [Alias { format: 29, name: "physical-material
 /// Designs (`solidcraft/N`): the upgrade steps written out up to format 22, then the change files
 /// in `src/format/`.
 pub const DESIGN: Family<'static> = Family {
-    app: "SolidCraft",
+    app: "Muon CAD",
     noun: "design",
     prefix: "solidcraft/",
     legacy_prefix: Some(LEGACY_FORMAT_PREFIX),
@@ -305,7 +305,7 @@ pub const DESIGN: Family<'static> = Family {
 /// Drawings (`solidcraft-drawing/N`, #3890): format 1 is the first drawing record, and every later
 /// change is a file in `src/drawing/format/`.
 pub const DRAWING: Family<'static> = Family {
-    app: "SolidCraft",
+    app: "Muon CAD",
     noun: "drawing",
     prefix: "solidcraft-drawing/",
     legacy_prefix: None,
@@ -658,7 +658,7 @@ pub fn read(s: &str) -> Result<Document> {
     };
     if let Some(newer) = DESIGN.newer(header.version, header.applied.as_deref()) {
         let mut v = crate::json_budget::from_str_bounded(s, crate::json_budget::MAX_VALUE_MEMORY_BYTES)
-            .map_err(|e| DocError::Invalid(format!("not a SolidCraft design: {e}")))?;
+            .map_err(|e| DocError::Invalid(format!("not a Muon CAD design: {e}")))?;
         let (version, applied) = DESIGN.take_version(&mut v)?;
         return crate::newer_file::read(v, version, applied, newer, raw_drawings);
     }
@@ -685,10 +685,10 @@ pub fn read(s: &str) -> Result<Document> {
         return finish_decode(d, drawings, Vec::new(), &[], &[]);
     }
     let mut v = crate::json_budget::from_str_bounded(s, crate::json_budget::MAX_VALUE_MEMORY_BYTES)
-        .map_err(|e| DocError::Invalid(format!("not a SolidCraft design: {e}")))?;
+        .map_err(|e| DocError::Invalid(format!("not a Muon CAD design: {e}")))?;
     // Another program's `.json` has none of a design's marks; say that, not which field is missing.
     if v.as_object().is_some_and(|o| ["format", "name", "features"].iter().all(|mark| !o.contains_key(*mark))) {
-        return Err(DocError::Invalid("not a SolidCraft design".into()));
+        return Err(DocError::Invalid("not a Muon CAD design".into()));
     }
     let (version, applied) = DESIGN.take_version(&mut v)?;
     decode(v, version, applied.as_deref(), raw_drawings)

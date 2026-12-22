@@ -2544,7 +2544,7 @@ pub(crate) fn decal_dae(name: &str, corners: &[Vec3; 4], image: &str) -> Option<
         r##"<?xml version="1.0" encoding="utf-8"?>
 <COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
   <asset>
-    <contributor><authoring_tool>SolidCraft</authoring_tool></contributor>
+    <contributor><authoring_tool>Muon CAD</authoring_tool></contributor>
     <created>1970-01-01T00:00:00Z</created>
     <modified>1970-01-01T00:00:00Z</modified>
     <unit name="meter" meter="1"/>

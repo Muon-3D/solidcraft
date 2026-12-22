@@ -4041,8 +4041,8 @@ impl WindowTitle {
         self.kernel = kernel.map(str::to_owned);
         // The kernel the designs are built on, when it is not solidcore (Preferences' Kernel).
         let app = match kernel {
-            Some(kernel) => format!("SolidCraft ({kernel})"),
-            None => "SolidCraft".into(),
+            Some(kernel) => format!("Muon CAD ({kernel})"),
+            None => "Muon CAD".into(),
         };
         Some(match name {
             Some(name) => {

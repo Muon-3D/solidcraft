@@ -115,7 +115,7 @@ pub fn current_exe() -> Result<String, String> {
 
 /// The first line AppRun puts under `#!/bin/sh` in the `solidcraft-cli` wrapper it writes
 /// (packaging/linux/AppRun).
-const APPIMAGE_WRAPPER_MARKER: &str = "# solidcraft-cli wrapper written by the SolidCraft AppImage";
+const APPIMAGE_WRAPPER_MARKER: &str = "# solidcraft-cli wrapper written by the Muon CAD AppImage";
 
 /// What to tell the user when [`lasting_cli`] finds nothing to register.
 pub const NO_LASTING_CLI: &str = "no lasting solidcraft-cli: this AppImage has not written its launcher in ~/.local/bin (desktop \
@@ -667,7 +667,7 @@ fn configure_file(t: &Target, exe: &str, live: bool, dry_run: bool, mode: Mode) 
             Change::Updated => format!("updated the path of {name}"),
             Change::Unchanged => format!("{name} already set up"),
             Change::Removed => format!("removed {name}"),
-            Change::Custom => format!("{name} left as you have it (it is not a plain SolidCraft entry)"),
+            Change::Custom => format!("{name} left as you have it (it is not a plain Muon CAD entry)"),
         })
         .collect();
     let said = said.join(", ");

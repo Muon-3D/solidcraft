@@ -493,7 +493,7 @@ fn save_limit_guidance(locale: Locale, after: &str) -> String {
     if after.is_empty() {
         return String::new();
     }
-    const DESKTOP: &str = " Raise the limit in Preferences > General > Largest file to open, or start SolidCraft with --max-file-size (for example --max-file-size 2GB).";
+    const DESKTOP: &str = " Raise the limit in Preferences > General > Largest file to open, or start Muon CAD with --max-file-size (for example --max-file-size 2GB).";
     const WEB_TAB: &str = " the web app can't open larger files: a browser tab can't hold them";
     const WEB_DESKTOP: &str = " The web app can't open larger files; the desktop app can raise the limit.";
     if let Some(rest) = after.strip_prefix(DESKTOP) {

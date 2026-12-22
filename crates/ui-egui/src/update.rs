@@ -580,7 +580,7 @@ impl Release {
             })
             .collect();
         Ok(Release {
-            name: Some(s("name")).filter(|n| !n.trim().is_empty()).unwrap_or_else(|| format!("SolidCraft {tag}")),
+            name: Some(s("name")).filter(|n| !n.trim().is_empty()).unwrap_or_else(|| format!("Muon CAD {tag}")),
             tag,
             notes,
             page,
@@ -1127,7 +1127,7 @@ fn close_others(app: &mut SolveApp, windows: bool) {
         Ok(_) => app.updater.closing = Some(rx),
         Err(e) => {
             // Without the check, the update goes on as before: the installer closes what it can.
-            log::warn!("update: cannot look for other SolidCraft programs: {e}");
+            log::warn!("update: cannot look for other Muon CAD programs: {e}");
             finish_hand_off(app);
         }
     }
@@ -1144,7 +1144,7 @@ fn poll_closing(app: &mut SolveApp) {
     if still.is_empty() {
         finish_hand_off(app);
     } else {
-        log::info!("update: waiting for other SolidCraft programs: {}", others::describe(&still));
+        log::info!("update: waiting for other Muon CAD programs: {}", others::describe(&still));
         app.updater.blocked = still;
         app.updater.open = true;
     }

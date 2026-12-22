@@ -155,7 +155,7 @@ pub struct ConnectView {
 fn lasting_cli() -> Result<String, String> {
     use solidcraft_engine::agent_setup as setup;
     let cli = crate::agent_chat::find_cli()
-        .ok_or_else(|| "solidcraft-cli was not found next to SolidCraft; run `solidcraft-cli mcp setup` from a terminal.".to_owned())?;
+        .ok_or_else(|| "solidcraft-cli was not found next to Muon CAD; run `solidcraft-cli mcp setup` from a terminal.".to_owned())?;
     let cli = setup::plain_path(&cli.canonicalize().unwrap_or(cli));
     setup::lasting_cli(&cli).ok_or_else(|| setup::NO_LASTING_CLI.to_owned())
 }
@@ -285,7 +285,7 @@ pub fn show(app: &mut SolveApp, ctx: &egui::Context, anchor: egui::Pos2) {
         let mut items = Vec::new();
         for (id, label, icon) in [
             ("docs", "Documentation", "library"),
-            ("about", solidcraft_ui_text::tr_label("About SolidCraft"), "help"),
+            ("about", solidcraft_ui_text::tr_label("About Muon CAD"), "help"),
             ("updates", tr!("update.check_for_updates"), "update"),
             ("shortcuts", "Keyboard Shortcuts", "list"),
             ("messages", "Messages…", "list"),
@@ -334,7 +334,7 @@ fn about(app: &mut SolveApp, ctx: &egui::Context) {
     if !app.help.about {
         return;
     }
-    let (closed, action) = ui_kit::Window::new(egui::Id::unique("sc_about"), "help", solidcraft_ui_text::tr_label("About SolidCraft"))
+    let (closed, action) = ui_kit::Window::new(egui::Id::unique("sc_about"), "help", solidcraft_ui_text::tr_label("About Muon CAD"))
         .cards(2.0)
         .actions("", "ui.close", None)
         .show(ctx, true, |ui| {
