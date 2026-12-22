@@ -13,7 +13,9 @@ autotests = false
 workspace = true
 
 [features]
-default = ["usage-stats", "solidcore", "mesh-convert", "cadir"]
+default = ["upstream-services", "usage-stats", "solidcore", "mesh-convert", "cadir"]
+# The original project's services (src/upstream.rs). No app Muon CAD ships turns this on.
+upstream-services = []
 # solidcore, the kernel we ship (crates/kernel's `solidcore`); off in the kernel stub build
 # (`cargo xtask kernel-stub`, docs/design/kernel-layer.md §3).
 solidcore = ["solidcraft-kernel/solidcore", "solidcraft-engine-app/solidcore"]

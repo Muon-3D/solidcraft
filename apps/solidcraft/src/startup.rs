@@ -740,8 +740,7 @@ pub fn no_window_message(error: &str, settings: Option<&Path>) -> String {
          - Install or update the graphics driver (on Windows, from the GPU maker's site rather than Windows Update).\n\
          - Over Remote Desktop or in a virtual machine, enable 3D acceleration or run it on the machine itself.\n\
          - Start it once with `solidcraft --safe-mode`.\n\
-         - Rename the settings folder: {folder}\n\n\
-         More: https://docs.solidcraft.io/guide/troubleshooting.html"
+         - Rename the settings folder: {folder}\n\n"
     )
 }
 

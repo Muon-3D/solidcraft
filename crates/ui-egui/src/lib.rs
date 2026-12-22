@@ -547,6 +547,7 @@ pub use solidcraft_ui_kit as ui_kit;
 #[cfg(test)]
 mod ui_kit_guard_tests;
 pub mod update;
+pub mod upstream;
 #[cfg(feature = "usage-stats")]
 pub mod usage_stats;
 mod value_step;

@@ -27,7 +27,7 @@ pub fn build_date() -> &'static str {
     BUILD.get().map_or("unknown", |build| build.1)
 }
 /// The user and developer guide (docs/book, published by .github/workflows/pages.yml).
-pub const DOCS_URL: &str = "https://docs.solidcraft.io/";
+pub const DOCS_URL: &str = crate::upstream::url!("https://docs.solidcraft.io/");
 const ATTRIBUTION: &str = include_str!(concat!(env!("OUT_DIR"), "/package-inputs/ATTRIBUTION.md"));
 /// ATTRIBUTION.md as Markdown, parsed once: its tables run to a thousand rows (#7776).
 static ATTRIBUTION_BLOCKS: std::sync::LazyLock<Vec<crate::update::Block>> = std::sync::LazyLock::new(|| crate::update::parse_markdown(ATTRIBUTION));
@@ -90,6 +90,7 @@ pub fn listed(item: &str) -> bool {
     match item {
         "install_cli" => cfg!(target_os = "macos"),
         "updates" => !crate::update::STORE_BUILD,
+        "docs" | "version" | "report" => crate::upstream::SERVICES,
         _ => true,
     }
 }
@@ -97,7 +98,7 @@ pub fn listed(item: &str) -> bool {
 /// Whether a Help menu item can run now: behind an open bug report, the items that open a
 /// window would cover it (#7188). Report an Issue… shows the report.
 pub fn available(app: &SolveApp, item: &str) -> bool {
-    if item == "updates" && crate::update::STORE_BUILD {
+    if !listed(item) && item != "install_cli" {
         return false;
     }
     app.issue_report.draft.is_none() || !matches!(item, "about" | "shortcuts" | "messages" | "crashes" | "connect" | "updates")
@@ -303,7 +304,9 @@ pub fn show(app: &mut SolveApp, ctx: &egui::Context, anchor: egui::Pos2) {
                 items.push(Item::action("version", &label, "update"));
             }
         }
-        items.push(Item::sep());
+        if !crate::links::LINKS.is_empty() {
+            items.push(Item::sep());
+        }
         items.extend(crate::links::LINKS.iter().map(|link| Item::action(link.id, solidcraft_ui_text::tr_by_id(link.menu), link.icon)));
         let plugins = crate::plugin_slots::items(app, crate::plugin_slots::Slot::Menu("Help"));
         if !plugins.is_empty() {

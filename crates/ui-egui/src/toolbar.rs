@@ -327,7 +327,7 @@ pub fn app_bar(app: &mut SolveApp, ui: &mut egui::Ui) {
                 help: app_bar::BarButton { id: "help", icon: "help", tip: tr!(app, "ui.help"), enabled: true, narrow: false, wide_only: false },
                 settings: app_bar::BarButton { id: "settings", icon: "settings", tip: &prefs_tip, enabled: true, narrow: false, wide_only: false },
                 report: app_bar::Report {
-                    label: tr!("ui.report_a_bug"),
+                    label: if crate::upstream::SERVICES { tr!("ui.report_a_bug") } else { "" },
                     tip: if crate::issue_report::ticket::enabled(app) {
                         tr!("report.pill_tip")
                     } else {

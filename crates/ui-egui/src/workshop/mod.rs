@@ -84,7 +84,7 @@ enum Job {
 
 /// Whether this build opens Workshop links: the desktop app, with its network services.
 pub fn available(app: &SolveApp) -> bool {
-    !cfg!(target_arch = "wasm32") && app.services.workshop_get.is_some() && app.services.http_download.is_some()
+    crate::upstream::SERVICES && !cfg!(target_arch = "wasm32") && app.services.workshop_get.is_some() && app.services.http_download.is_some()
 }
 
 /// Open a `solidcraft://` link: look it up, then ask. A link that doesn't parse is refused at once.

@@ -83,6 +83,10 @@ fn start(app: &mut SolveApp, ctx: &egui::Context, r: &Request) {
     // The person's own choice from their last report: their model goes with reports.
     let saved = app.preferences.report_include_design;
     let ask = ask_of(r, saved);
+    if !crate::upstream::SERVICES {
+        status(&ask.id, "failed", "This build of Muon CAD files no problem reports: nothing was sent.", json!({}));
+        return;
+    }
     if !app.policy.allows("problem_reports") {
         status(&ask.id, "failed", "The organization's policy turns problem reports off on this computer: nothing was sent.", json!({}));
         return;

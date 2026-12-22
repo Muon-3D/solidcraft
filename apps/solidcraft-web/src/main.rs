@@ -1862,7 +1862,7 @@ mod web {
                             download_design: Some(Box::new(files::download)),
                             open_bytes: Some(Box::new(files::open_in_tab)),
                             easyprint_upload: Some(std::sync::Arc::new(crate::easyprint::upload)),
-                            tickets_http: Some(std::sync::Arc::new(crate::tickets::http)),
+                            tickets_http: solidcraft_ui_egui::upstream::SERVICES.then(|| std::sync::Arc::new(crate::tickets::http) as _),
                             ticket_secrets: Some(std::sync::Arc::new(crate::tickets::BrowserSecrets)),
                             browser_files: Some(Box::new(move || shown.panel.set(true))),
                             install_app: Some(crate::install::service(&cc.egui_ctx)),

@@ -23,7 +23,7 @@ const MAX_BODY: usize = 24_000;
 // context.
 const MAX_REPORT: usize = 3 * 4 * MAX_ANSWER + MAX_BODY + 1000;
 const MAX_IMAGE_PIXELS: usize = 16_000_000;
-const ISSUE_URL: &str = "https://github.com/tangency-labs/solidcraft/issues/new";
+const ISSUE_URL: &str = crate::upstream::url!("https://github.com/tangency-labs/solidcraft/issues/new");
 /// GitHub turns away a request whose link and headers together pass about 7,000 bytes: someone
 /// who isn't signed in gets "Whoops, something went wrong!" instead of the form (#20510).
 const GITHUB_REQUEST: usize = 7000;
@@ -790,6 +790,10 @@ pub fn begin(app: &mut SolveApp, ctx: &egui::Context, dialog: Option<&dialogs::D
 /// The organization's policy turns problem reports off (`AllowProblemReports` = 0): no report
 /// opens, to the ticket server or GitHub, and the status bar says where the details are instead.
 pub(crate) fn refused(app: &mut SolveApp) -> bool {
+    if !crate::upstream::SERVICES {
+        app.set_status(tr!("report.unavailable").to_string(), true);
+        return true;
+    }
     if app.policy.allows("problem_reports") {
         return false;
     }
@@ -800,7 +804,7 @@ pub(crate) fn refused(app: &mut SolveApp) -> bool {
 /// An error toast offers Report… only where a report can open: tickets work here, and the
 /// organization's policy hasn't turned problem reports off.
 pub fn toast_offers_report(app: &SolveApp) -> bool {
-    app.policy.allows("problem_reports") && ticket::enabled(app)
+    ticket::enabled(app) && app.policy.allows("problem_reports")
 }
 
 /// Reopening must not replace the reviewed context or the typing waiting for its screenshot.

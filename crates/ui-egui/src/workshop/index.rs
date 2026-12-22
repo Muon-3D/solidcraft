@@ -14,11 +14,11 @@ use sha2::{Digest, Sha256};
 use super::link::{Kind, Link, Target};
 
 /// The index's address.
-pub const INDEX_URL: &str = "https://workshop.solidcraft.io/api/index.json";
+pub const INDEX_URL: &str = crate::upstream::url!("https://workshop.solidcraft.io/api/index.json");
 /// The only host the index and its files come from (parts libraries also from GitHub releases).
 pub const HOST: &str = "workshop.solidcraft.io";
 const FORMAT: &str = "solidcraft-workshop-index/1";
-const ISSUER: &str = "https://workshop.solidcraft.io";
+const ISSUER: &str = crate::upstream::url!("https://workshop.solidcraft.io");
 
 /// The keys the Workshop signs with: key id (the first 16 hex characters of sha256(key)) and the
 /// raw 32-byte public key. A rotation ships the new key next to the old one.

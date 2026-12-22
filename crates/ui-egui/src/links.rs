@@ -10,8 +10,8 @@
 use crate::SolveApp;
 use crate::prefs::Prefs;
 
-pub const KOFI_URL: &str = "https://ko-fi.com/bherbruck";
-pub const DISCORD_URL: &str = "https://discord.gg/FtU4NQNVDH";
+pub const KOFI_URL: &str = crate::upstream::url!("https://ko-fi.com/bherbruck");
+pub const DISCORD_URL: &str = crate::upstream::url!("https://discord.gg/FtU4NQNVDH");
 
 /// One link and every place that shows it.
 pub struct Link {
@@ -40,7 +40,9 @@ pub struct Link {
     pub pref: &'static str,
 }
 
-pub const LINKS: &[Link] = &[
+pub const LINKS: &[Link] = if crate::upstream::SERVICES { ALL } else { &[] };
+
+const ALL: &[Link] = &[
     Link {
         id: "kofi",
         url: KOFI_URL,
