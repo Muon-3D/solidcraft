@@ -1,4 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <title>Origin</title>
-  <path d="M9 32 L55 32 M32 9 L32 55" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M32 32 L32 16" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M32 4 L42 20 L22 20 Z" fill="#236ead"/>
+  <path d="M32 32 L48 48 M32 32 L16 48" fill="none" stroke="currentColor" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M58 58 L40 54 L54 40 Z M6 58 L10 40 L24 54 Z" fill="currentColor"/>
+  <circle cx="32" cy="32" r="9" fill="#b9ddf8"/>
 </svg>
